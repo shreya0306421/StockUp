@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockUp – Products</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head><body>
+<nav class="nav"><span class="brand"><span class="brand-mark">S</span>StockUp</span>
+  <div class="links">
+    <a href="/dashboard" >Overview</a>
+    <a href="/products" class="active">Products</a>
+    <a href="/inventory" >Stock</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/orders">Orders</a>
+    <a href="/reports">Analytics &amp; reports</a>
+    <button class="btn outline sm" id="logoutBtn">Logout</button>
+  </div></nav>
+<div class="container"><header class="page-heading"><div><span class="page-kicker">Catalog management</span><h1>Products</h1><p>Keep product details, suppliers, pricing and reorder levels up to date.</p></div></header><div class="card">
+  <div class="toolbar">
+    <input id="search" placeholder="Search name, SKU or category…">
+    <button class="btn" id="addBtn">+ Add product</button>
+  </div>
+  <div class="msg" id="pageMsg"></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Supplier</th><th>Price</th><th>Cost</th><th>Qty</th><th>Reorder</th><th>Status</th><th></th></tr></thead>
+    <tbody id="productsTable"></tbody></table></div>
+</div></div>
+
+<dialog id="productDialog"><form id="productForm">
+  <h3 id="dialogTitle">Add product</h3>
+  <input type="hidden" name="id">
+  <div class="row2"><div><label>SKU</label><input name="sku" required maxlength="50"></div>
+  <div><label>Category</label><input name="category" maxlength="80"></div></div>
+  <label>Product name</label><input name="name" required maxlength="150">
+  <label>Supplier</label><select name="supplier_id" id="supplierSelect"></select>
+  <div class="row2"><div><label>Selling price</label><input type="number" step="0.01" min="0" name="price" value="0"></div>
+  <div><label>Cost price</label><input type="number" step="0.01" min="0" name="cost_price" value="0"></div></div>
+  <div class="row2"><div><label>Opening quantity</label><input type="number" min="0" name="quantity" value="0"></div>
+  <div><label>Reorder level</label><input type="number" min="0" name="reorder_level" value="10"></div></div>
+  <div class="msg" id="formMsg"></div>
+  <div class="actions"><button class="btn" type="submit">Save</button>
+  <button class="btn outline" type="button" id="cancelBtn">Cancel</button></div>
+</form></dialog>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
+</body></html>

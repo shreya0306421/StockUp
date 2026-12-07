@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockUp – Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head><body>
+<div class="auth-wrap"><div class="card auth-card">
+  <div class="auth-brand"><span class="brand-mark">S</span>StockUp</div>
+  <h2>Welcome back</h2><p class="auth-intro">Sign in to continue managing your inventory.</p>
+  <form id="loginForm">
+    
+    <label>Email</label><input type="email" name="email" required>
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Login</button>
+    <div class="msg"></div>
+  </form>
+  <p class="auth-foot">New to StockUp? <a href="/register">Create an account</a></p>
+</div></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockUp – Stock</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head><body>
+<nav class="nav"><span class="brand"><span class="brand-mark">S</span>StockUp</span>
+  <div class="links">
+    <a href="/dashboard" >Overview</a>
+    <a href="/products" >Products</a>
+    <a href="/inventory" class="active">Stock</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/orders">Orders</a>
+    <a href="/reports">Analytics &amp; reports</a>
+    <button class="btn outline sm" id="logoutBtn">Logout</button>
+  </div></nav>
+<div class="container">
+  <header class="page-heading"><div><span class="page-kicker">Inventory control</span><h1>Stock movements</h1><p>Receive deliveries, record stock usage and review recent activity.</p></div></header>
+  <div class="grid2">
+    <div class="card"><h3>Stock in (receive)</h3>
+      <form id="inForm"><label>Product</label><select name="product_id" class="productSelect" required></select>
+      <label>Quantity</label><input type="number" name="quantity" min="1" required>
+      <label>Note</label><input name="note" maxlength="255" placeholder="e.g. Supplier delivery">
+      <button class="btn" type="submit">Add stock</button><div class="msg"></div></form></div>
+    <div class="card"><h3>Stock out (sell / remove)</h3>
+      <form id="outForm"><label>Product</label><select name="product_id" class="productSelect" required></select>
+      <label>Quantity</label><input type="number" name="quantity" min="1" required>
+      <label>Note</label><input name="note" maxlength="255" placeholder="e.g. Customer order">
+      <label class="check"><input type="checkbox" name="is_sale" checked> Count as a sale (used for reports &amp; AI forecast)</label>
+      <button class="btn danger" type="submit">Remove stock</button><div class="msg"></div></form></div>
+  </div>
+  <div class="card"><h3>Recent stock movements</h3>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Qty</th><th>Note</th><th>By</th></tr></thead>
+    <tbody id="movesTable"></tbody></table></div></div>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
+</body></html>

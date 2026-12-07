@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockUp – Reports</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head><body>
+<nav class="nav"><span class="brand"><span class="brand-mark">S</span>StockUp</span>
+  <div class="links">
+    <a href="/dashboard">Overview</a>
+    <a href="/products">Products</a>
+    <a href="/inventory">Stock</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/orders">Orders</a>
+    <a href="/reports" class="active">Analytics &amp; reports</a>
+    <button class="btn outline sm" id="logoutBtn">Logout</button>
+  </div></nav>
+<div class="container">
+  <header class="page-heading"><div><span class="page-kicker">Performance &amp; planning</span><h1>Analytics &amp; reports</h1><p>Understand sales trends and plan your next replenishment with AI forecasts.</p></div></header>
+  <div class="toolbar">
+    <select id="rangeSel" style="max-width:200px">
+      <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option>
+    </select>
+    <a class="btn outline sm" id="exportBtn" href="/api/analytics/export.csv?days=30">⬇ Export sales CSV</a>
+  </div>
+  <div class="stats" id="repStats"></div>
+  <div class="grid2">
+    <div class="card"><h3>Sales trend</h3><div class="chart-box"><canvas id="trendChart"></canvas></div></div>
+    <div class="card"><h3>Top products by revenue</h3><div class="chart-box"><canvas id="topChart"></canvas></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Revenue by category</h3><div class="chart-box"><canvas id="catPie"></canvas></div></div>
+    <div class="card"><h3>Stock in vs stock out</h3><div class="chart-box"><canvas id="moveChart"></canvas></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>🤖 AI demand forecast</h3>
+    <div class="toolbar">
+      <select id="fcProduct" style="max-width:320px"></select>
+      <select id="fcHorizon" style="max-width:180px"><option value="7">Next 7 days</option><option value="14" selected>Next 14 days</option><option value="30">Next 30 days</option></select>
+    </div>
+    <div id="fcInfo" class="msg" style="color:var(--text)"></div>
+    <div class="chart-box"><canvas id="fcChart"></canvas></div>
+  </div>
+
+  <div class="card"><h3>🤖 Stock predictions (all products)</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Product</th><th>In stock</th><th>Expected sales / day</th><th>Days until stock-out</th><th>Status</th><th>Suggested reorder</th></tr></thead>
+      <tbody id="predTable"></tbody></table></div>
+    <p style="color:var(--muted);font-size:.85rem">Forecasts use your own sales history (scikit-learn regression with trend and day-of-week patterns). Suggested reorder covers the next 30 days of expected demand.</p>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+</body></html>

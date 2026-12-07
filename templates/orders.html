@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockUp – Orders</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head><body>
+<nav class="nav"><span class="brand"><span class="brand-mark">S</span>StockUp</span>
+  <div class="links">
+    <a href="/dashboard">Overview</a>
+    <a href="/products">Products</a>
+    <a href="/inventory">Stock</a>
+    <a href="/suppliers" >Suppliers</a>
+    <a href="/orders" class="active">Orders</a>
+    <a href="/reports">Analytics &amp; reports</a>
+    <button class="btn outline sm" id="logoutBtn">Logout</button>
+  </div></nav>
+<div class="container"><header class="page-heading"><div><span class="page-kicker">Purchasing</span><h1>Purchase orders</h1><p>Create supplier orders, track status and receive stock into inventory.</p></div><button class="btn" id="newOrder">＋ New purchase order</button></header><div class="card">
+  <div class="toolbar">
+    <select id="statusFilter" style="max-width:180px"><option value="">All statuses</option>
+      <option value="pending">Pending</option><option value="received">Received</option><option value="cancelled">Cancelled</option></select>
+  </div>
+  <div class="msg" id="orderMsg"></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Date</th><th>Supplier</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+    <tbody id="ordersTable"></tbody></table></div>
+</div></div>
+
+<dialog id="orderDialog" style="width:min(640px,94vw)"><form id="orderForm">
+  <h3>New purchase order</h3>
+  <label>Supplier</label><select name="supplier_id" id="orderSupplier" required></select>
+  <label>Items</label><div id="itemRows"></div>
+  <div class="actions">
+    <button class="btn outline sm" type="button" id="addRow">+ Add item</button>
+    <button class="btn outline sm" type="button" id="fillLow">Fill from low stock</button>
+  </div>
+  <p><strong>Total: <span id="orderTotal">₹0</span></strong></p>
+  <div class="msg" id="orderFormMsg"></div>
+  <div class="actions"><button class="btn" type="submit">Create order</button>
+  <button class="btn outline" type="button" id="orderCancel">Cancel</button></div>
+</form></dialog>
+
+<dialog id="viewDialog" style="width:min(560px,94vw)"><div id="viewBody"></div>
+  <div class="actions"><button class="btn outline" id="viewClose">Close</button></div></dialog>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
+</body></html>

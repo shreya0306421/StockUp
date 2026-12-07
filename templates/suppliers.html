@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockUp – Suppliers</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head><body>
+<nav class="nav"><span class="brand"><span class="brand-mark">S</span>StockUp</span>
+  <div class="links">
+    <a href="/dashboard">Overview</a>
+    <a href="/products">Products</a>
+    <a href="/inventory">Stock</a>
+    <a href="/suppliers" class="active">Suppliers</a>
+    <a href="/orders" >Orders</a>
+    <a href="/reports">Analytics &amp; reports</a>
+    <button class="btn outline sm" id="logoutBtn">Logout</button>
+  </div></nav>
+<div class="container"><header class="page-heading"><div><span class="page-kicker">Supply network</span><h1>Suppliers</h1><p>Manage vendor contacts and see which products they provide.</p></div><button class="btn" id="addSupplier">＋ Add supplier</button></header><div class="card">
+  <div class="msg" id="supMsg"></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Products</th><th></th></tr></thead>
+    <tbody id="suppliersTable"></tbody></table></div>
+</div></div>
+<dialog id="supplierDialog"><form id="supplierForm">
+  <h3 id="supTitle">Add supplier</h3><input type="hidden" name="id">
+  <label>Name</label><input name="name" required maxlength="120">
+  <div class="row2"><div><label>Email</label><input type="email" name="email"></div>
+  <div><label>Phone</label><input name="phone" maxlength="30"></div></div>
+  <label>Address</label><input name="address" maxlength="255">
+  <div class="msg" id="supFormMsg"></div>
+  <div class="actions"><button class="btn" type="submit">Save</button>
+  <button class="btn outline" type="button" id="supCancel">Cancel</button></div>
+</form></dialog>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inventory.js') }}"></script>
+</body></html>
