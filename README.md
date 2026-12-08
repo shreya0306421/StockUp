@@ -1,3 +1,4 @@
+
 # StockUp – AI-Powered Stock & Inventory Management
 
 Flask + MySQL + HTML/CSS/JS.
@@ -37,3 +38,4 @@ FROM (WITH RECURSIVE days AS (
         UNION ALL SELECT d + INTERVAL 1 DAY FROM days WHERE d < CURDATE() - INTERVAL 1 DAY)
       SELECT d FROM days) t;
 ```
+
